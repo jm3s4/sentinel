@@ -64,7 +64,7 @@ export default defineConfig({
 				},
 			],
 		},
-		socialLinks: [{ icon: "codeberg", link: "https://github.com/ju4n97/sentinel" }],
+		socialLinks: [{ icon: "github", link: "https://github.com/ju4n97/sentinel" }],
 		footer: {
 			message: "Released under the MIT License.",
 			copyright: "Copyright © 2025-present Juan",

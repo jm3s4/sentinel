@@ -10,7 +10,7 @@ hero:
       text: Get Started
       link: /docs/introduction
     - theme: alt
-      text: View on Codeberg
+      text: View on GitHub
       link: https://github.com/ju4n97/sentinel
 
 features:
