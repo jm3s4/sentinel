@@ -7,7 +7,7 @@ Closes: #
 - [ ] I've checked the [contributing guidelines](../CONTRIBUTING.md).
 - [ ] I've added sufficient tests to cover my changes.
 - [ ] I've documented my code according to [Go Doc comments](https://go.dev/doc/comment).
-- [ ] I've updated the documentation on <https://sentinel-blocker.pages.dev/docs> ([source](../www/docs)) **if necessary**.
+- [ ] I've updated the documentation on <https://sentinel.ju4n97.workers.dev/docs> ([source](../www/docs)) **if necessary**.
 
 ## Additional notes (optional)
 

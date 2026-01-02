@@ -7,7 +7,7 @@ Sentinel supports Linux, macOS, and Windows. Choose your platform below.
 **Using install script:**
 
 ```bash
-curl -fsSL https://sentinel-blocker.pages.dev/install | bash
+curl -fsSL https://sentinel.ju4n97.workers.dev/install | bash
 ```
 
 **Manual Installation (Linux):**
@@ -41,7 +41,7 @@ sudo mv sentinel-darwin-amd64 /usr/local/bin/sentinel
 **Using install script:**
 
 ```ps1
-powershell -c "irm sentinel-blocker.pages.dev/install.ps1 | iex"
+powershell -c "irm sentinel.ju4n97.workers.dev/install.ps1 | iex"
 ```
 
 **Manual installation:**

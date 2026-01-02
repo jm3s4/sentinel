@@ -1,6 +1,6 @@
 # Contributor's guide
 
-This page provides information on reporting issues and guidelines for open-source contributors. Before contributing, review the sentinel [documentation](https://sentinel.pages.dev) for project context.
+This page provides information on reporting issues and guidelines for open-source contributors. Before contributing, review the sentinel [documentation](https://sentinel.ju4n97.workers.dev) for project context.
 
 ## License
 
@@ -13,7 +13,7 @@ Community contributions are welcome. Here's how you can help:
 - **Feature requests:** Share ideas via [feedback discussions](https://github.com/ju4n97/sentinel/discussions). Accepted ideas become issues.
 - **Documentation:** Fix typos or links with pull requests. For major changes, submit an issue first.
 - **Bug discovery:** Report new bugs ([check existing issues](https://github.com/ju4n97/sentinel/issues)). Fix them or leave them for others.
-- **Category authoring:** Create new sentinel categories and share them with the community. [Categories docs](https://sentinel.pages.dev/categories).
+- **Category authoring:** Create new sentinel categories and share them with the community. [Categories docs](https://sentinel.ju4n97.workers.dev/categories).
 - **Security vulnerabilities:** Report security vulnerabilities responsibly. See [security](SECURITY.md) for more details.
 
 ## Contribution Workflow
