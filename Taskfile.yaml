@@ -1,0 +1,119 @@
+version: "3"
+
+dotenv: [".env"]
+
+vars:
+  VERSION:
+    sh: git describe --tags --always --dirty 2>/dev/null || echo "dev"
+  GIT_COMMIT:
+    sh: git rev-parse --short HEAD 2>/dev/null || echo "unknown"
+  GIT_BRANCH:
+    sh: git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown"
+  BUILD_TIME:
+    sh: date -u '+%Y-%m-%d_%H:%M:%S'
+  BUILD_BY:
+    sh: whoami
+
+tasks:
+  default:
+    desc: Show all available tasks
+    cmd: task --list
+    silent: true
+
+  help:
+    desc: Show all available tasks
+    cmd: task
+    silent: true
+
+  # =============================================================================
+  # SETUP & DEPENDENCIES
+  # =============================================================================
+
+  install:
+    desc: Install dependencies
+    cmds:
+      - task: install-go
+      - task: install-js
+
+  install-go:
+    desc: Install Go dependencies and dev tools
+    cmds:
+      - go mod tidy
+      - go install github.com/mgechev/revive@latest
+      - go install github.com/evilmartians/lefthook@latest
+
+  install-js:
+    desc: Install JavaScript dependencies
+    cmds:
+      - bun --cwd www install
+
+  # =============================================================================
+  # DEVELOPMENT
+  # =============================================================================
+
+  dev:
+    desc: Run Sentinel
+    cmd: go run ./cmd/sentinel/main.go {{.CLI_ARGS}}
+
+  dev-docs:
+    desc: Run Sentinel documentation
+    cmd: bun --cwd www dev
+
+  # =============================================================================
+  # TESTING
+  # =============================================================================
+
+  test:
+    desc: Test workspace
+    cmds:
+      - task: test-go
+
+  test-go:
+    desc: Test Go code
+    cmds:
+      - go test -race -count=1 -timeout=30s ./...
+
+  # =============================================================================
+  # QUALITY
+  # =============================================================================
+
+  lint:
+    desc: Lint workspace
+    cmds:
+      - task: lint-go
+
+  lint-go:
+    desc: Lint Go code
+    cmds:
+      - revive -config revive.toml -formatter friendly ./...
+
+  fmt:
+    desc: Format workspace
+    cmds:
+      - task: fmt-go
+      - task: fmt-js
+
+  fmt-go:
+    desc: Format Go code
+    cmds:
+      - go fmt ./...
+
+  vet:
+    desc: Vet Go code
+    cmds:
+      - go vet ./...
+
+  # =============================================================================
+  # MISC
+  # =============================================================================
+
+  version:
+    desc: Show version information
+    cmds:
+      - |
+        echo "Version:    {{.VERSION}}"
+        echo "Commit:     {{.GIT_COMMIT}}"
+        echo "Branch:     {{.GIT_BRANCH}}"
+        echo "Built:      {{.BUILD_TIME}}"
+        echo "Built by:   {{.BUILD_BY}}"
+    silent: true
