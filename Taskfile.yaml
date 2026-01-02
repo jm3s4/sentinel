@@ -45,7 +45,7 @@ tasks:
   install-js:
     desc: Install JavaScript dependencies
     cmds:
-      - bun --cwd www install
+      - bun install --cwd www
 
   # =============================================================================
   # DEVELOPMENT
@@ -53,7 +53,7 @@ tasks:
 
   dev:
     desc: Run Sentinel
-    cmd: go run ./cmd/sentinel/main.go {{.CLI_ARGS}}
+    cmd: go run ./cmd/cli {{.CLI_ARGS}}
 
   dev-docs:
     desc: Run Sentinel documentation
@@ -102,6 +102,25 @@ tasks:
     desc: Vet Go code
     cmds:
       - go vet ./...
+
+  # =============================================================================
+  # GENERATION
+  # =============================================================================
+
+  gen-cli-man:
+    desc: Generate man pages for Sentinel CLI
+    cmds:
+      - mkdir -p man dist
+      - CGO_ENABLED=0 go run -tags man ./cmd/cli/man.go ./cmd/cli/cli.go
+      - cp man/sentinel.1 dist/
+      - gzip -9 -f dist/sentinel.1
+      - echo "Generated man/sentinel.1 -> dist/sentinel.1.gz"
+
+  gen-cli-docs:
+    desc: Generate documentation for Sentinel CLI
+    cmds:
+      - CGO_ENABLED=0 go run -tags docs ./cmd/cli/docs.go ./cmd/cli/cli.go
+      - echo "Generated www/docs/reference/cli.md"
 
   # =============================================================================
   # MISC

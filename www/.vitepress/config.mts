@@ -9,10 +9,7 @@ export default defineConfig({
 	},
 	themeConfig: {
 		logo: "/logo.svg",
-		nav: [
-			{ text: "Guide", link: "/docs/introduction" },
-			{ text: "Reference", link: "/reference/cli" },
-		],
+		nav: [{ text: "Documentation", link: "/docs/introduction" }],
 		sidebar: {
 			"/": [],
 			"/docs/": [
@@ -37,7 +34,7 @@ export default defineConfig({
 				{
 					text: "Advanced topics",
 					items: [
-						{ text: "Firewall Layer", link: "/docs/advanced/firewall-layer" },
+						{ text: "Firewall layer", link: "/docs/advanced/firewall-layer" },
 						{
 							text: "systemd service",
 							link: "/docs/advanced/systemd-service",
@@ -49,17 +46,16 @@ export default defineConfig({
 					],
 				},
 				{
-					text: "Misc",
-					items: [{ text: "Comparison", link: "/docs/misc/comparison" }],
+					text: "Reference",
+					items: [{ text: "CLI", link: "/docs/reference/cli" }],
 				},
 			],
 			"/reference/": [
 				{
 					text: "Reference",
 					items: [
-						{ text: "CLI Commands", link: "/docs/reference/cli" },
-						{ text: "Configuration File", link: "/docs/reference/config-file" },
-						{ text: "Go Reference", link: "/docs/reference/api" },
+						{ text: "CLI Reference", link: "/docs/reference/cli" },
+						{ text: "Go Reference", link: "https://pkg.go.dev/github.com/ju4n97/sentinel" },
 					],
 				},
 			],

@@ -71,10 +71,6 @@ sentinel pomodoro --websites reddit.com,twitter.com --duration 25m
 - Optional firewall layer for stronger enforcement
 - Protection mode to prevent tampering
 
-## Sentinel vs alternatives
-
-See [Sentinel vs alternatives](https://sentinel.dev/docs/mics/sentinel-vs-alternatives) for a comparison of Sentinel against other projects.
-
 ## Local development
 
 ### Requirements
