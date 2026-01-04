@@ -42,7 +42,7 @@ sentinel block --websites example.com \
 
 **Options:**
 
-[See CLI reference](../reference/cli.md#challenge-random-string)
+See CLI reference
 
 **Output:**
 
@@ -73,7 +73,7 @@ sentinel block --websites example.com \
 
 **Options:**
 
-[See CLI reference](../reference/cli.md#challenge-cooldown)
+See CLI reference
 
 **Output:**
 
@@ -112,7 +112,7 @@ Password set. Write it down if needed. You won't be able to recover it.
 
 **Options:**
 
-[See CLI reference](../reference/cli.md#challenge-password)
+See CLI reference
 
 **Output:**
 
@@ -154,7 +154,7 @@ sentinel block --websites example.com \
 
 **Options:**
 
-[See CLI reference](../reference/cli.md#challenge-email)
+See CLI reference
 
 **Output:**
 
@@ -188,7 +188,7 @@ sentinel block --websites example.com \
 
 **Options:**
 
-[See CLI reference](../reference/cli.md#challenge-time-window)
+See CLI reference
 
 **Output:**
 
@@ -236,7 +236,7 @@ sentinel block --websites example.com \
 
 **Options:**
 
-[See CLI reference](../reference/cli.md#challenge-justify)
+See CLI reference
 
 **Output:**
 
@@ -269,7 +269,7 @@ sentinel block --websites example.com \
 
 **Options:**
 
-[See CLI reference](../reference/cli.md#challenge-reminder)
+See CLI reference
 
 **Output:**
 
@@ -306,7 +306,7 @@ sentinel block --websites example.com \
 
 **Options:**
 
-[See CLI reference](../reference/cli.md#challenge-math)
+See CLI reference
 
 **Output:**
 
@@ -340,7 +340,7 @@ sentinel block --websites example.com \
 
 **Options:**
 
-[See CLI reference](../reference/cli.md#challenge-rps)
+See CLI reference
 
 **Output:**
 
@@ -382,7 +382,7 @@ sentinel block --websites example.com \
 
 **Options:**
 
-[See CLI reference](../reference/cli.md#challenge-chess)
+See CLI reference
 
 **Output:**
 

@@ -25,7 +25,7 @@ export default defineConfig({
 					items: [
 						{ text: "How Sentinel works", link: "/docs/core-concepts" },
 						{ text: "Blocklists", link: "/docs/blocklists" },
-						{ text: "Unblock challenges", link: "/docs/unblock-challenges" },
+						{ text: "Challenges", link: "/docs/unblock-challenges" },
 						{ text: "Configuration", link: "/docs/configuration" },
 						{ text: "Profiles", link: "/docs/profiles" },
 						{ text: "Scheduling", link: "/docs/scheduling" },
