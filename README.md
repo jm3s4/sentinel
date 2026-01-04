@@ -11,7 +11,7 @@
 
 ---
 
-[**Website**](https://sentinel.ju4n97.workers.dev) · [**Documentación**](https://sentinel.ju4n97.workers.dev/docs) · [**Community blocklists**](https://sentinel.ju4n97.workers.dev/docs/blocklists)
+[**Website**](https://sentinel.ju4n97.workers.dev) · [**Documentación**](https://sentinel.ju4n97.workers.dev/docs/introduction.html) · [**Community blocklists**](https://sentinel.ju4n97.workers.dev/docs/blocklists)
 
 Sentinel is a cross-platform, system-level website blocker for Linux, macOS, and Windows. It modifies your OS hosts file (with optional firewall enforcement), integrates community-maintained blocklists, supports scheduling, focus sessions, and unblock challenges. It's great for deep focus, building habits, and safe browsing.
 

@@ -1,0 +1,10 @@
+
+[TestStringSnapshot - 1]
+Version: v1.2.3
+Branch: main
+Short commit: abc123
+Full commit: abc123def456
+Build date: 2025-01-01T00:00:00Z
+OS: linux
+Arch: amd64
+---

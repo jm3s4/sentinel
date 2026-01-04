@@ -1,4 +1,4 @@
-package version
+package command
 
 import (
 	"context"
@@ -8,13 +8,12 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
-// Command exports the version command.
-var Command = &cli.Command{
+// Version exports the version command.
+var Version = &cli.Command{
 	Name:  "version",
 	Usage: "Show detailed version information",
 	Action: func(ctx context.Context, cmd *cli.Command) error {
 		fmt.Println(version.String())
-
 		return nil
 	},
 }
