@@ -112,18 +112,10 @@ difficulty = "medium"             # Default difficulty if not overridden per sub
 time-limit = "30s"                # Default time limit if not overridden per subject
 math-subjects = [
   "arithmetic",
-  "number-theory",
-  "algebra",
-  "geometry",
-  "trigonometry",
-  "combinatorics",
-  "probability",
-  "statistics",
-  "logic",
-  "discrete-math",
-  "linear-algebra",
-  "calculus",
-  "set-theory"
+  "arithmetic-addition",
+  "arithmetic-subtraction",
+  "arithmetic-multiplication",
+  "arithmetic-division",  
 ]
 [challenges.math.time-limits]
 arithmetic = "15s"        # Simple operations

@@ -4,323 +4,458 @@ Unblock challenges add friction to the unblocking process. This friction is inte
 
 Challenges are configured at block time and enforced every time unblocking is attempted.
 
-## No challenge (default)
+## Default (no challenge)
 
 Unblocking happens immediately without friction.
 
+**Configuration:**
+
 ```bash
-sentinel block --websites reddit.com
+sentinel block --websites example.com
 ```
 
-When trying to unblock:
+**Output:**
+
+When attempting to unblock:
 
 ```bash
-sentinel unblock --websites reddit.com
-```
-
-This completes immediately.
-
-## Random text
-
-Requires typing a randomly generated string quickly, which can change unpredictably at random intervals. This can be extremely annoying, but is effective for breaking impulse loops by forcing time and distance between intent and action.
-
-```bash
-sentinel block --websites reddit.com --challenge random --challenge-random-length 25
-```
-
-When trying to unblock:
-
-```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
 ```plain
-[Challenge > Random]
-To unblock, type this exact text: Kj8#mP2qR9!vL4xW3nT7yH5bN
+unblock
+  Websites: example.com
+  Status: unblocked
+```
+
+## Random string
+
+Requires typing a randomly generated string quickly. The string can change unpredictably at random intervals, forcing you to act fast or start over. This challenge is effective for breaking impulse loops by demanding both focus and speed, creating significant friction between intent and action. The unpredictability prevents you from planning ahead or gaming the system.
+
+**Configuration:**
+
+```bash
+sentinel block --websites example.com \
+  --challenge random-string \
+  --challenge-random-string-length 25  
+```
+
+**Options:**
+
+[See CLI reference](../reference/cli.md#challenge-random-string)
+
+**Output:**
+
+When attempting to unblock:
+
+```bash
+sentinel unblock --websites example.com
+```
+
+```plain
+● random-string challenge
+    Type this exactly: Kj8#mP2qR9!vL4xW3nT7yH5bN    
+   
 > _
 ```
 
 ## Cooldown
 
-Introduces a mandatory cooldown before unblocking is allowed. This is effective for breaking impulse loops by forcing time and distance between intent and action.
+Enforces a mandatory cooldown period before unblocking is allowed. This challenge is effective for breaking impulse loops by forcing time and distance between intent and action. During the cooldown, you must wait without any option to bypass it, creating space for reflection and reconsideration.
+
+**Configuration:**
 
 ```bash
-sentinel block --websites reddit.com --challenge cooldown --challenge-cooldown-duration 10m
+sentinel block --websites example.com \
+  --challenge cooldown \
+  --challenge-cooldown-duration 10m
 ```
 
-When trying to unblock:
+**Options:**
+
+[See CLI reference](../reference/cli.md#challenge-cooldown)
+
+**Output:**
+
+When attempting to unblock:
 
 ```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
 ```plain
-[Challenge > Cooldown]
-Unblocking requested at 14:32
-You must wait 10 minutes before unblocking.
-Remaining: 9:47
-(Press Ctrl+C to cancel and keep the block active)
+● cooldown challenge
+    Requested: 14:32:08
+    Duration: 10m
+    Remaining: 9m47s [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 2%
+
+    Ctrl+C to abort
 ```
 
 ## Password
 
-Protects the unblock action with a password. For this to be effective, the password should not be known. Have someone else set it, or store it somewhere deliberately inaccessible.
+Protects the unblock action with a password. For this challenge to be effective, the password should not be known to you. Have someone else set it, or store it somewhere deliberately inaccessible (like a locked note that requires another device to access). This creates strong accountability and ensures you must make a deliberate, effortful choice to unblock.
+
+**Configuration:**
 
 ```bash
-sentinel block --websites reddit.com --challenge password
+sentinel block --websites example.com --challenge password
 ```
 
 ```plain
-[Challenge > Password]
-Enter unblock password: ********
-Confirm password: ********
+● password challenge
+    Enter unblock password: ********
+    Confirm password: ********
+   
 Password set. Write it down if needed. You won't be able to recover it.
 ```
 
-When trying to unblock:
+**Options:**
+
+[See CLI reference](../reference/cli.md#challenge-password)
+
+**Output:**
+
+When attempting to unblock:
 
 ```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
 ```plain
-Enter unblock password: ********
+● password challenge
+    Enter unblock password: _
 ```
 
 ## Email approval
 
-Requires approval from one or more trusted contacts. Sentinel sends them a one-time unblock code, which must be entered to proceed. This is designed for high-stakes blocks where accountability matters.
+Requires approval from one or more trusted contacts. Sentinel sends them a one-time unblock code via email, which must be entered to proceed. This challenge is designed for high-stakes blocks where accountability matters most. By default, Sentinel does not disclose what is being unblocked or why. If you want to include this context, you can reference it explicitly using placeholders in your custom email body.
 
-::: warning IMPORTANT
-By default, Sentinel respects your privacy by not sharing what is being blocked or why. To include this context in the email, use these placeholders in your custom message:
+**Placeholder rendering formats:**
 
-```plain
-{{websites}} - list of websites requested for unblock  
-{{blocklists}} - affected blocklists  
-{{code}} - the one-time approval code
-```
-
----
+By default, list placeholders are rendered as comma-separated values. You can control formatting with modifiers:
 
 ```plain
-Bob is requesting to unblock the following websites: {{websites}}
-
-And the following blocklists: {{blocklists}}
-
-If you approve this, please give Bob this code: {{code}}.
+{{websites}} or {{websites|comma}} - comma-separated (default)
+{{websites|lines}}                 - one item per line
+{{websites|markdown}}              - Markdown list
+{{websites|html}}                  - HTML list
 ```
 
-:::
-
-::: tip
-Multiple recipients are supported using To, CC, and BCC.
-:::
+**Configuration:**
 
 ```bash
-sentinel block --websites reddit.com \
+sentinel block --websites example.com \
   --challenge email \
-  --challenge-email-to friend1@example.com,friend2@example.com \
-  --challenge-email-cc mentor@example.com \
-  --challenge-email-bcc archive@example.com \
-  --challenge-email-subject "Bob wants to unblock Reddit again" \
-  --challenge-email-body "Please DON'T send me this code: {{code}}" \
-  --challenge-email-code-length 6 \
-  --challenge-email-code-expiration 15m \
-  --challenge-email-quorum 2
+  --challenge-email-to friend@example.com \
+  --challenge-email-subject "Unblock approval needed" \
+  --challenge-email-body "Please share this code if you approve: {{code}}"
 ```
 
-When trying to unblock:
+**Options:**
+
+[See CLI reference](../reference/cli.md#challenge-email)
+
+**Output:**
+
+When attempting to unblock:
 
 ```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
 ```plain
-[Challenge > Email]
-Subject: Bob wants to unblock Reddit again
-To: friend1@example.com, friend2@example.com
-CC: mentor@example.com
-BCC: archive@example.com
-Enter 6-digit code: _
+● email challenge
+    Subject: Unblock approval needed
+    To: friend@example.com
+
+    Email sent. Enter 6-digit code: _
 ```
 
-## Time window (schedule)
+## Time window
 
-Allows unblocking only during specific time windows defined by start and end timestamps. This is useful for routines, boundaries, and controlled access (for example, specific hours on a given day).
+Applies a time-bounded rule to unblocking. A time window defines when unblocking is allowed or denied, depending on its mode. Use `allow` mode to restrict unblocking to specific time periods (like work hours), or use `deny` mode to create curfews (like blocking unblocks during evenings or weekends).
+
+**Configuration:**
 
 ```bash
-sentinel block --websites reddit.com --challenge schedule --challenge-schedule-start "2026-01-14 12:00" --challenge-schedule-end "2026-01-14 14:00"
+sentinel block --websites example.com \
+  --challenge time-window \
+  --challenge-time-window-mode allow \
+  --challenge-time-window-start "2026-01-14 12:00" \
+  --challenge-time-window-end "2026-01-14 14:00"
 ```
 
-This allows unblocking only between 12:00 and 14:00 on January 14th, 2026. If you attempt to unblock outside this window, it will be denied.
+**Options:**
 
-When trying to unblock:
+[See CLI reference](../reference/cli.md#challenge-time-window)
+
+**Output:**
+
+**Allow mode (outside window):**
 
 ```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
 ```plain
-[Challenge > Schedule]
-Unblocking is not allowed at this time. Next unblock window: 2026-01-14 12:00 to 2026-01-14 14:00
+● time-window challenge
+    Mode: allow
+    Window: 2026-01-14 12:00 to 2026-01-14 14:00
+    Status: outside allowed window
+    
+    Unblocking denied. Try again during the allowed window.
 ```
 
-## Written justification
-
-Requires writing a short explanation before unblocking. The justification is saved locally for review. This challenge is designed for accountability rather than restriction.
+**Deny mode (inside window):**
 
 ```bash
-sentinel block --websites reddit.com --challenge justify --challenge-justify-length 200
-```
-
-When trying to unblock:
-
-```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
 ```plain
-[Challenge > Justify]
-Please provide a brief justification for unblocking:
-(Minimum 200 characters, saved to ~/.sentinel/logs/justifications.log)
+● time-window challenge
+    Mode: deny
+    Window: 2026-01-14 22:00 to 2026-01-15 06:00
+    Status: inside denied window
+    
+    Unblocking denied. Try again after the window ends.
+```
+
+## Justify
+
+Requires writing a short justification before unblocking. The justification is saved locally to a log file for later review. This challenge is designed for accountability rather than restriction; it creates a record of your decisions and encourages reflection on whether unblocking is truly necessary. Reviewing your justifications over time can reveal patterns in your behavior.
+
+**Configuration:**
+
+```bash
+sentinel block --websites example.com \
+  --challenge justify \
+  --challenge-justify-min-length 200
+```
+
+**Options:**
+
+[See CLI reference](../reference/cli.md#challenge-justify)
+
+**Output:**
+
+When attempting to unblock:
+
+```bash
+sentinel unblock --websites example.com
+```
+
+```plain
+● justify challenge
+    Why do you need to unblock this?
+    Minimum length: 200 characters
+    Will be saved to: ~/.sentinel/logs/justifications.log
+   
 > _
 ```
 
 ## Past-self reminder
 
-Displays a message you wrote when blocking and requires acknowledgment before unblocking. This challenge encourages reflection and reinforces your original intent.
+Displays a message you wrote when blocking the site and requires acknowledgment before unblocking. This challenge encourages reflection by confronting you with your original intent: why you blocked the site in the first place.
+
+**Configuration:**
 
 ```bash
-sentinel block --websites reddit.com --challenge reminder --challenge-reminder-text "I blocked this because it affects my focus"
+sentinel block --websites example.com \
+  --challenge reminder \
+  --challenge-reminder-text "I blocked this because it affects my focus and steals hours of study."
 ```
 
-When trying to unblock:
+**Options:**
+
+[See CLI reference](../reference/cli.md#challenge-reminder)
+
+**Output:**
+
+When attempting to unblock:
 
 ```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
 ```plain
-[Challenge > Reminder]
-Your past self wrote:
-"I blocked this because it affects my focus"
-Type "Am I acting intentionally, or out of habit?" to confirm and unblock: _
+● reminder challenge
+    Your past self wrote:
+    
+    "I blocked this because it affects my focus and steals hours of study."
+    
+    Type the following to confirm: I understand and still want to proceed
+   
+> _
 ```
 
-You can customize the confirmation message in the config:
+## Math Challenge
 
-```toml
-[challenges.reminder]
-unblock-message = "I WILL REGRET THIS"        # Default: "Am I acting intentionally, or out of habit?"
-```
+Requires solving one or more math problems correctly before unblocking. Problems are generated dynamically based on difficulty level and subject areas. Any incorrect answer fails the challenge entirely. This challenge works by demanding cognitive engagement, which disrupts automatic behavior and forces you into an analytical mindset that's incompatible with impulsive actions.
 
-## Math challenge
-
-Requires solving one or more math problems correctly before unblocking. Problems are generated dynamically and must be solved exactly. Any incorrect answer fails the challenge.
+**Configuration:**
 
 ```bash
-sentinel block --websites reddit.com \
+sentinel block --websites example.com \
   --challenge math \
   --challenge-math-questions 3 \
   --challenge-math-difficulty medium \
-  --challenge-math-subjects "arithmetic,algebra" \
-  --challenge-math-time-limit 20s
+  --challenge-math-subjects "arithmetic,algebra"
 ```
 
-When trying to unblock:
+**Options:**
+
+[See CLI reference](../reference/cli.md#challenge-math)
+
+**Output:**
+
+When attempting to unblock:
 
 ```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
 ```plain
-Challenge: Math (3 correct answers required)
-You have 20 seconds per question.
-
-Q1: ((37 × 14) − 89) ÷ 7 = _
-Q2: If 3x − 7 = 20, what is x? _
-Q3: Let a = 5² − 9, b = a × 4 − 6. What is b? _
+● math challenge
+    Questions: 3
+    Difficulty: medium
+    Time limit: 30s per question
+    
+    Q1: ((37 × 14) − 89) ÷ 7 = _
 ```
 
 ## Rock-Paper-Scissors
 
-Play Rock-Paper-Scissors against Sentinel's RNG. A configurable number of rounds must be won before unblocking. [Rock-Paper-Scissors-Lizard-Spock variant](https://en.wikipedia.org/wiki/Rock_paper_scissors#Additional_weapons) is also supported.
+Play Rock-Paper-Scissors against Sentinel's RNG. A configurable number of rounds must be won before unblocking. This challenge introduces randomness and unpredictability. You cannot reliably plan when you'll be able to unblock, which breaks habitual patterns. The Lizard-Spock variant increases complexity and reduces the chance of quick wins.
+
+**Configuration:**
 
 ```bash
-sentinel block --websites reddit.com \
+sentinel block --websites example.com \
   --challenge rps \
-  --challenge-rps-variant lizard-spock \
-  --challenge-rps-wins-required 3
+  --challenge-rps-wins-required 3 \
+  --challenge-rps-variant standard
 ```
 
-When trying to unblock:
+**Options:**
+
+[See CLI reference](../reference/cli.md#challenge-rps)
+
+**Output:**
+
+When attempting to unblock:
 
 ```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
 ```plain
-[Challenge > Rock-Paper-Scissors (Lizard-Spock)]
-First to 3 wins unblocks.
-
-Round 1:
-Choose one: rock, paper, scissors, lizard, spock
-> spock
-> Sentinel chose scissors.
-> You win.
-
-Round 2:
+● rock-paper-scissors challenge
+   Variant: standard
+   Wins required: 3
+   
+   Round 1:
+   Choose: rock, paper, scissors
+> rock
+   Sentinel chose: scissors
+   You win! (1/3)
+   
+   Round 2:
 > _
 ```
 
 ## Chess
 
-Requires beating a chess engine on [Lichess](https://lichess.org/).
+Requires beating a chess engine on [Lichess](https://lichess.org/) before unblocking. Sentinel creates a game, provides you with the URL, and monitors the result. You must win the game. Draws and losses don't count. This challenge is effective for significant friction because chess games take time (even blitz or bullet).
+
+**Configuration:**
 
 ```bash
-sentinel block --websites reddit.com \
+sentinel block --websites example.com \
   --challenge chess \
-  --challenge-chess-provider lichess \  
+  --challenge-chess-platform lichess \
   --challenge-chess-engine stockfish \
   --challenge-chess-engine-level 3 \
   --challenge-chess-time-control "5+0"
 ```
 
-When trying to unblock:
+**Options:**
+
+[See CLI reference](../reference/cli.md#challenge-chess)
+
+**Output:**
+
+When attempting to unblock:
 
 ```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
 ```plain
-[Challenge > Chess]
-  Play this game and win to unblock:
-    - White: https://lichess.org/XXXXX?color=white
-    - Black: https://lichess.org/XXXXX?color=black
-Press Ctrl+Click or open in browser
-After game ends, Sentinel will fetch result automatically.
+● chess challenge
+    Platform: Lichess
+    Engine: Stockfish (Level 3)
+    Time control: 5+0
+    Color: white
+    
+    Game created: https://lichess.org/Ab12cD34
+    Play your game. Sentinel will check the result automatically.
+    
+    Waiting for game completion...
 ```
 
 ## Combining challenges
 
-Challenges can be stacked. When multiple challenges are configured, all must be completed in order before unblocking succeeds.
+Challenges can be stacked. When multiple challenges are configured, all must be completed in the exact sequence before unblocking succeeds. This creates compound friction that's significantly more effective than any single challenge. The order of execution matches the order specified in the `--challenge` flag.
+
+**Configuration:**
 
 ```bash
-sentinel block --websites reddit.com \
-  --challenge random,delay,email \
-  --challenge-delay-duration 10m \
+sentinel block --websites example.com \
+  --challenge cooldown,random-string,email \
+  --challenge-cooldown-duration 10m \
+  --challenge-random-string-length 30 \
   --challenge-email-to friend@example.com
 ```
 
-When trying to unblock:
+**Output:**
+
+When attempting to unblock:
 
 ```bash
-sentinel unblock --websites reddit.com
+sentinel unblock --websites example.com
 ```
 
-```bash
-Challenge 1: random ✔
-Challenge 2: delay ✔
-Challenge 3: email ✔
-Unblocked reddit.com successfully
+```plain
+● cooldown challenge (1/3)
+    Requested: 14:32:08
+    Duration: 10m
+    Remaining: 9m47s [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 2%
+    
+    Ctrl+C to abort
+```
+
+After cooldown completes:
+
+```plain
+● random-string challenge (2/3)
+    Type this exactly: Kj8#mP2qR9!vL4xW3nT7yH5bN4pQ6r
+   
+> [correct input]
+
+● email challenge (3/3)
+    Subject: Unblock approval requested
+    To: friend@example.com
+    
+    Email sent. Enter 6-digit code: _
+```
+
+After all challenges complete:
+
+```plain
+● unblock complete
+    Websites: example.com
+    Challenges passed: 3/3
+    Status: unblocked
 ```

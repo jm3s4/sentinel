@@ -43,6 +43,10 @@ export default defineConfig({
 							text: "Custom blocklists",
 							link: "/docs/advanced/custom-blocklists",
 						},
+						{
+							text: "GUI guidelines",
+							link: "/docs/advanced/gui-guidelines",
+						},
 					],
 				},
 				{
