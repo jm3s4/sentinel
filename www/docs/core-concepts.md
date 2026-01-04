@@ -39,6 +39,12 @@ Set as default:
 sentinel config set firewall-enabled true
 ```
 
+Or use ephemeral firewall blocking so it doesn't persist:
+
+```bash
+sentinel block --websites reddit.com --duration 1h --firewall=ephemeral
+```
+
 ## Blocking modes
 
 ### Duration-based blocking

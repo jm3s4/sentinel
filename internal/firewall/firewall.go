@@ -1,40 +1,53 @@
 package firewall
 
-import "context"
+import (
+	"context"
+)
 
-// Firewall defines the interface for managing platform-specific firewall rules.
-// Implementations exist for iptables (Linux), pf (macOS), and Windows Firewall.
+// Firewall is an interface for firewall operations.
 type Firewall interface {
-	// Add creates firewall rules to block traffic to the given domains.
-	Add(ctx context.Context, domains []string) error
-
-	// Remove deletes firewall rules for the given domains.
-	Remove(ctx context.Context, domains []string) error
-
-	// List returns all domains with active firewall rules managed by Sentinel.
-	List(ctx context.Context) ([]string, error)
-
-	// IsSupported returns true if firewall management is available on this platform.
+	// IsSupported reports whether the firewall is supported on the current platform.
 	IsSupported() bool
 
-	// Clear removes all Sentinel-managed firewall rules.
-	Clear(ctx context.Context) error
+	// Block adds firewall rules to block domains.
+	Block(ctx context.Context, domains []string) error
+
+	// Unblock removes firewall rules for domains.
+	Unblock(ctx context.Context, domains []string) error
 }
 
-// Rule represents a single firewall rule.
-type Rule struct {
-	// ID is a unique identifier for this rule.
-	ID string
+// firewallImpl is the concrete implementation of Firewall.
+type firewallImpl struct {
+	impl Firewall
+}
 
-	// Domain is the target domain.
-	Domain string
+// New creates a new firewall manager.
+func New() (Firewall, error) {
+	impl := newPlatformFirewall()
+	if impl == nil {
+		return nil, ErrUnsupported
+	}
 
-	// Protocol is the network protocol ("tcp", "udp", or "all").
-	Protocol string
+	return &firewallImpl{impl: impl}, nil
+}
 
-	// Direction is the traffic direction ("inbound", "outbound", or "both").
-	Direction string
+// IsSupported reports whether the firewall is supported on this platform.
+func (f *firewallImpl) IsSupported() bool {
+	return f.impl != nil
+}
 
-	// Action is what to do with matching traffic ("block" or "allow").
-	Action string
+// Block adds firewall rules to block domains.
+func (f *firewallImpl) Block(ctx context.Context, domains []string) error {
+	if f.impl == nil {
+		return ErrUnsupported
+	}
+	return f.impl.Block(ctx, domains)
+}
+
+// Unblock removes firewall rules for domains.
+func (f *firewallImpl) Unblock(ctx context.Context, domains []string) error {
+	if f.impl == nil {
+		return ErrUnsupported
+	}
+	return f.impl.Unblock(ctx, domains)
 }

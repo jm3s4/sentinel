@@ -115,7 +115,7 @@ math-subjects = [
   "arithmetic-addition",
   "arithmetic-subtraction",
   "arithmetic-multiplication",
-  "arithmetic-division",  
+  "arithmetic-division",
 ]
 [challenges.math.time-limits]
 arithmetic = "15s"        # Simple operations
@@ -157,14 +157,16 @@ time-control = "5+0"              # Time control
 
 Sentinel respects these environment variables:
 
-| Variable              | Description                               |
-| --------------------- | ----------------------------------------- |
-| `SENTINEL_CONFIG_DIR` | Override configuration directory location |
-| `EDITOR`              | Editor used for `sentinel config edit`    |
+| Variable              | Description                                                     |
+| --------------------- | --------------------------------------------------------------- |
+| `SENTINEL_CONFIG_DIR` | Override the Sentinel's configuration directory location        |
+| `SENTINEL_HOSTS_FILE` | Override the hosts file location. Mainly used for unit testing. |
+| `EDITOR`              | Editor used for `sentinel config edit`                          |
 
 Example:
 
 ```bash
 export SENTINEL_CONFIG_DIR=~/my-sentinel-config
+export SENTINEL_HOSTS_FILE=/etc/hosts
 export EDITOR=helix
 ```

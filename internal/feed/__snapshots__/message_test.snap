@@ -1,0 +1,11 @@
+
+[TestMessageSnapshot - 1]
+&feed.Message{
+    Type:     "section",
+    Title:    "Blocking websites",
+    Text:     "Starting block operation",
+    Prompt:   &feed.PromptSpec{Label:"Username:", Secret:false, Multiline:false, MinLength:3, MaxLength:20},
+    Progress: &feed.ProgressSpec{Current:5, Total:10, Label:"Processing..."},
+    Meta:     {"count":"5", "operation":"block"},
+}
+---

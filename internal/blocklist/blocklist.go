@@ -1,14 +1,25 @@
 package blocklist
 
-import "time"
+import (
+	"context"
 
-// Blocklist represents a collection of domains to block.
+	"github.com/ju4n97/sentinel/internal/config"
+)
+
+// Blocklist manages blocklist operations.
 type Blocklist struct {
-	ID            string
-	Name          string
-	Description   string
-	DomainCount   int
-	Category      string
-	URL           string
-	LastUpdatedAt time.Time
+	cfg *config.Config
+}
+
+// New creates a new blocklist manager.
+func New(cfg *config.Config) *Blocklist {
+	return &Blocklist{
+		cfg: cfg,
+	}
+}
+
+// GetDomains retrieves all domains from a blocklist.
+func (b *Blocklist) GetDomains(ctx context.Context, id string) ([]string, error) {
+	// TODO: Implement blocklist fetching, caching, parsing
+	return nil, nil
 }

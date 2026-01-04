@@ -32,3 +32,25 @@ sentinel [GLOBAL OPTIONS] [command [COMMAND OPTIONS]] [ARGUMENTS...]
 .SH version
 .PP
 Show detailed version information
+
+.SH block
+.PP
+Block websites and blocklists
+
+.PP
+\fB--blocklists, -b, -l\fP="": Comma-separated list of blocklists to block.
+
+.PP
+\fB--challenge, -c\fP="": Comma-separated list of challenges that need to be completed before unblocking
+
+.PP
+\fB--duration, -d\fP="": how long to block (e.g., 1h, 30m, 2h30m) (default: 0s)
+
+.PP
+\fB--firewall, --fw\fP: enable firewall rules to block domains at the network level
+
+.PP
+\fB--until, -u\fP="": block until a specific time (e.g., 17:00, 2006-01-02T15:04:05)
+
+.PP
+\fB--websites, -w\fP="": Comma-separated list of websites to block

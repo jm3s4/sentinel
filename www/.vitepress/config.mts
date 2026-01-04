@@ -9,7 +9,11 @@ export default defineConfig({
 	},
 	themeConfig: {
 		logo: "/logo.svg",
-		nav: [{ text: "Documentation", link: "/docs/introduction" }],
+		nav: [
+			{ text: "Documentation", link: "/docs/introduction" },
+			{ text: "CLI Reference", link: "/docs/reference/cli" },
+			{ text: "API Reference", link: "/docs/reference/cli" },
+		],
 		sidebar: {
 			"/": [],
 			"/docs/": [
@@ -25,7 +29,7 @@ export default defineConfig({
 					items: [
 						{ text: "How Sentinel works", link: "/docs/core-concepts" },
 						{ text: "Blocklists", link: "/docs/blocklists" },
-						{ text: "Challenges", link: "/docs/unblock-challenges" },
+						{ text: "Challenges", link: "/docs/challenges" },
 						{ text: "Configuration", link: "/docs/configuration" },
 						{ text: "Profiles", link: "/docs/profiles" },
 						{ text: "Scheduling", link: "/docs/scheduling" },

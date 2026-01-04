@@ -71,7 +71,7 @@ Sentinel is primarily a CLI tool and does not ship with a built-in GUI. This dec
 
 To support integrations, Sentinel exposes a local REST API for its core operations. This allows other interfaces to be built on top of it, like web or native GUIs, tray apps, editor extensions, or remote controllers without coupling them to the Sentinel’s internal implementation.
 
-For details, see the [API documentation](https://sentinel.dev/docs/api) and [Simple GUI example](https://sentinel.dev/docs/advanced/simple-gui-example).
+For details, see the [API documentation](https://sentinel.dev/docs/api) and [GUI guidelines](https://sentinel.dev/docs/advanced/gui-guidelines).
 
 ## Documentation
 
